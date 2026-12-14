@@ -100,7 +100,7 @@ console.log(
             });
         }
 
-        const reply = result.result?.response;
+        const reply = result.result?.choices?.[0]?.message?.content;
 
         if (typeof reply !== 'string' || !reply.trim()) {
             console.error('Cloudflare returned an empty response.');
