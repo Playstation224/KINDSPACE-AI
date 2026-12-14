@@ -108,7 +108,7 @@ app.post('/api/chat', async (req, res) => {
 });
 
 // Start server
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
     console.log(`KINDSPACE AI running at http://localhost:${PORT}`);
     console.log(`KINDORA using local model: ${MODEL}`);
 });
