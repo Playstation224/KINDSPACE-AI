@@ -101,9 +101,28 @@ console.log(
         }
 
         const reply = result.result?.choices?.[0]?.message?.content;
-        console.log(
-    "Cloudflare choices:",
-    JSON.stringify(result.result?.choices?.[0])
+        const firstChoice = result.result?.choices?.[0];
+
+console.log(
+    "Cloudflare first choice keys:",
+    Object.keys(firstChoice || {})
+);
+
+console.log(
+    "Cloudflare message keys:",
+    Object.keys(firstChoice?.message || {})
+);
+
+console.log(
+    "Cloudflare content type:",
+    typeof firstChoice?.message?.content
+);
+
+console.log(
+    "Cloudflare content length:",
+    typeof firstChoice?.message?.content === "string"
+        ? firstChoice.message.content.length
+        : 0
 );
 
         if (typeof reply !== 'string' || !reply.trim()) {
