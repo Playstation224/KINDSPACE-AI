@@ -82,6 +82,11 @@ app.post('/api/chat', async (req, res) => {
         );
 
         const result = await response.json();
+        console.log('Cloudflare result type:', typeof result.result);
+console.log(
+    'Cloudflare result keys:',
+    Object.keys(result.result || {})
+);
 
         if (!response.ok || !result.success) {
             console.error(
