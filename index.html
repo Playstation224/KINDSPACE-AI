@@ -1,0 +1,582 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6654d9">
+  <meta name="description" content="KINDSPACE AI - digital kindness, safety and wellbeing.">
+  <title>KINDSPACE AI | Digital Wellbeing</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- External libraries -->
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard">
+        <span class="brand-icon">💜</span>
+        <span>KINDSPACE<span class="brand-ai"> AI</span></span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"> <span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="analysis"><span>✧</span> AI Analysis</button>
+        <button class="nav-link" data-page="chatbot"><span>◉</span> Kindness Chatbot</button>
+        <button class="nav-link" data-page="ocr"><span>▧</span> Image Text Scanner</button>
+        <button class="nav-link" data-page="factcheck"><span>✓</span> Fact Check</button>
+      </nav>
+
+      <div class="sidebar-label">LEARN & GROW</div>
+      <nav class="navigation" aria-label="Learning navigation">
+        <button class="nav-link" data-page="stories"><span>▤</span> Interactive Stories</button>
+        <button class="nav-link" data-page="videos"><span>▷</span> Video Hub</button>
+        <button class="nav-link" data-page="challenges"><span>✿</span> Kindness Challenges</button>
+        <button class="nav-link" data-page="wellbeing"><span>🌼</span> Wellbeing Resources</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <div class="tip-icon">🌱</div>
+          <strong>Small acts matter</strong>
+          <p>A kinder internet begins with one thoughtful choice.</p>
+        </div>
+        <div class="privacy-note">
+          🔒 Text analysis and OCR run in your browser. KINDORA messages and reflections are sent to your local KINDORA service. Avoid sharing private information.
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Toggle navigation">☰</button>
+        <div>
+          <div class="topbar-title">Digital kindness & wellbeing</div>
+          <div class="topbar-subtitle">Your space to learn, reflect and make a difference.</div>
+        </div>
+        <div class="topbar-pill"><span class="online-dot"></span> Browser AI</div>
+      </header>
+
+      <div class="content">
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="page-dashboard">
+          <div class="welcome-banner">
+            <div class="welcome-copy">
+              <span class="eyebrow">WELCOME TO YOUR KINDSPACE</span>
+              <h1>A little more kindness<br>goes a long way. 💜</h1>
+              <p>Explore safer communication, understand online information and build positive digital habits.</p>
+              <button class="primary-button" data-go="analysis">Explore AI analysis <span>→</span></button>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="heart-art">💜</div>
+              <span class="float-emoji e1">✨</span>
+              <span class="float-emoji e2">🌷</span>
+              <span class="float-emoji e3">💬</span>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">YOUR WORKSPACE</span>
+              <h2>Explore your tools</h2>
+            </div>
+            <span class="subtle-text">Choose where to begin</span>
+          </div>
+
+          <div class="feature-grid">
+            <button class="feature-card feature-lilac" data-go="analysis">
+              <span class="feature-icon">✧</span>
+              <span class="feature-title">Predictive AI analysis</span>
+              <span class="feature-description">Explore sentiment, toxicity and context predictions.</span>
+              <span class="feature-arrow">Open tool →</span>
+            </button>
+            <button class="feature-card feature-peach" data-go="chatbot">
+              <span class="feature-icon">💬</span>
+              <span class="feature-title">Kindness chatbot</span>
+              <span class="feature-description">Explore respectful responses to everyday online situations.</span>
+              <span class="feature-arrow">Start chatting →</span>
+            </button>
+            <button class="feature-card feature-blue" data-go="ocr">
+              <span class="feature-icon">🖼️</span>
+              <span class="feature-title">Image text scanner</span>
+              <span class="feature-description">Extract text from an image in your browser.</span>
+              <span class="feature-arrow">Scan an image →</span>
+            </button>
+            <button class="feature-card feature-green" data-go="factcheck">
+              <span class="feature-icon">🔎</span>
+              <span class="feature-title">Fact-check corner</span>
+              <span class="feature-description">Learn how to evaluate online claims before sharing.</span>
+              <span class="feature-arrow">Check a claim →</span>
+            </button>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">YOUR LEARNING JOURNEY</span>
+              <h2>Activity overview</h2>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-icon purple">✧</span>
+              <div class="stat-number" id="analysisCount">0</div>
+              <div class="stat-label">AI analyses this session</div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon orange">💬</span>
+              <div class="stat-number" id="chatCount">0</div>
+              <div class="stat-label">Chat messages</div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon green">🌱</span>
+              <div class="stat-number" id="challengeCount">0</div>
+              <div class="stat-label">Kindness challenges completed</div>
+            </article>
+          </div>
+
+          <div class="dashboard-bottom">
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">YOUR ACTIVITY</span>
+                  <h3>Learning progress</h3>
+                </div>
+              </div>
+              <canvas id="activityChart" height="180" aria-label="Activity chart"></canvas>
+              <p class="small-note">This chart tracks activity in the current browser session.</p>
+            </article>
+            <article class="quote-card">
+              <span class="quote-mark">“</span>
+              <h3>Before you post, pause and ask:</h3>
+              <p>Is it true? Is it kind? Is it helpful?</p>
+              <span class="quote-footer">A thoughtful digital citizen</span>
+            </article>
+          </div>
+        </section>
+
+        <!-- AI ANALYSIS -->
+        <section class="page" id="page-analysis">
+          <div class="page-heading">
+            <span class="eyebrow">PREDICTIVE MACHINE LEARNING</span>
+            <h1>AI Text Analysis <span class="heading-sparkle">✧</span></h1>
+            <p>Explore how pretrained machine-learning models interpret the tone and context of a message.</p>
+          </div>
+
+          <div class="analysis-layout">
+            <article class="panel analysis-input-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Message workspace</h3>
+                  <p class="muted">Use an example or enter your own text.</p>
+                </div>
+                <span class="tiny-tag">MAX 2,000 CHARACTERS</span>
+              </div>
+
+              <div class="example-row">
+                <button class="example-chip" data-example="positive">Positive example</button>
+                <button class="example-chip" data-example="negative">Negative example</button>
+                <button class="example-chip" data-example="neutral">Neutral example</button>
+              </div>
+
+              <label for="analysisText">Message to analyse</label>
+              <textarea id="analysisText" maxlength="2000" placeholder="Paste a message or chat excerpt here..."></textarea>
+              <div class="textarea-footer">
+                <span id="charCount">0 / 2000</span>
+                <span>Do not include private information.</span>
+              </div>
+
+              <button class="primary-button full-button" id="analyseButton">✧ Analyse with predictive AI</button>
+              <div id="modelStatus" class="status-message" role="status" aria-live="polite">
+                AI models will load when you start your first analysis.
+              </div>
+            </article>
+
+            <aside class="panel analysis-side">
+              <span class="side-illustration">🧠</span>
+              <h3>What does the AI examine?</h3>
+              <div class="mini-feature">
+                <span>01</span>
+                <div><strong>Sentiment</strong><p>Positive or negative tone.</p></div>
+              </div>
+              <div class="mini-feature">
+                <span>02</span>
+                <div><strong>Toxicity</strong><p>Patterns associated with harmful language.</p></div>
+              </div>
+              <div class="mini-feature">
+                <span>03</span>
+                <div><strong>Context</strong><p>Possible harassment, joking or support.</p></div>
+              </div>
+              <div class="mini-feature">
+                <span>04</span>
+                <div><strong>Emotion</strong><p>Possible emotional tone, not a diagnosis.</p></div>
+              </div>
+            </aside>
+          </div>
+
+          <div id="analysisResults" class="results-area" aria-live="polite"></div>
+          <div class="disclaimer">
+            <strong>Responsible AI:</strong> Predictions are estimates, not proof. The model may misunderstand sarcasm, cultural context, slang or missing conversation history. Never use its scores alone to label or punish anyone.
+          </div>
+        </section>
+
+        <!-- CHATBOT -->
+        <section class="page" id="page-chatbot">
+          <div class="page-heading">
+            <span class="eyebrow">KINDNESS COMPANION</span>
+            <h1>Let's talk it through. 💬</h1>
+            <p>Explore respectful ways to respond to online situations.</p>
+          </div>
+
+          <div class="chat-layout">
+            <div class="chat-window panel">
+              <div class="chat-header">
+                <div class="bot-avatar">💜</div>
+                <div>
+                  <strong>Kindspace Companion</strong>
+                  <span><i class="online-dot"></i> Learning assistant</span>
+                </div>
+                <button id="clearChat" class="text-button">Clear chat</button>
+              </div>
+
+              <div id="chatMessages" class="chat-messages" aria-live="polite">
+                <div class="message bot-message">
+                  <div class="message-avatar">💜</div>
+                  <div class="bubble">
+                    <strong>Hello! Welcome to KINDSPACE.</strong><br>
+                    Tell me about an online situation, or ask how to communicate more kindly. Please don't share personal details.
+                  </div>
+                </div>
+              </div>
+
+              <div class="suggestion-row">
+                <button class="suggestion-chip" data-chat="Someone is being unkind in a group chat.">Group chat problem</button>
+                <button class="suggestion-chip" data-chat="I saw a surprising claim online. How should I check it?">Check a claim</button>
+                <button class="suggestion-chip" data-chat="How can I disagree respectfully?">Respectful disagreement</button>
+              </div>
+
+              <form id="chatForm" class="chat-form">
+                <input id="chatInput" maxlength="1000" autocomplete="off" placeholder="Type your message..." aria-label="Chat message">
+                <button class="primary-button" type="submit">Send ↑</button>
+              </form>
+            </div>
+
+            <aside class="panel chat-guidance">
+              <span class="side-illustration">🌼</span>
+              <h3>A gentle reminder</h3>
+              <p>This learning companion offers educational suggestions. It is not a human counsellor or emergency service.</p>
+              <div class="guidance-box">
+                <strong>If something online feels unsafe</strong>
+                <p>Pause, avoid escalating the conversation, and talk to a trusted adult such as a parent, teacher or school counsellor.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- OCR -->
+        <section class="page" id="page-ocr">
+          <div class="page-heading">
+            <span class="eyebrow">IMAGE TEXT RECOGNITION</span>
+            <h1>Image Text Scanner 🖼️</h1>
+            <p>Extract visible text from an image so you can review it in the analysis tool.</p>
+          </div>
+
+          <div class="panel ocr-panel">
+            <div class="upload-area" id="dropArea">
+              <div class="upload-icon">☁️</div>
+              <h3>Choose an image to scan</h3>
+              <p>PNG, JPG or WEBP · Maximum 5 MB</p>
+              <label class="upload-button" for="imageInput">Choose image</label>
+              <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp" hidden>
+              <p id="fileName" class="small-note">Your image is processed in your browser.</p>
+            </div>
+
+            <div class="ocr-progress" id="ocrProgress" hidden>
+              <div class="progress-track"><div id="ocrProgressBar"></div></div>
+              <p id="ocrStatus" role="status">Preparing scanner...</p>
+            </div>
+
+            <label for="ocrOutput">Extracted text</label>
+            <textarea id="ocrOutput" rows="7" placeholder="Your extracted text will appear here..." readonly></textarea>
+
+            <div class="button-row">
+              <button id="copyOCR" class="secondary-button" type="button">Copy text</button>
+              <button id="sendOCR" class="primary-button" type="button">Send to AI analysis →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- FACT CHECK -->
+        <section class="page" id="page-factcheck">
+          <div class="page-heading">
+            <span class="eyebrow">THINK BEFORE YOU SHARE</span>
+            <h1>Fact-check corner 🔎</h1>
+            <p>Build the habit of checking information before forwarding it.</p>
+          </div>
+
+          <div class="fact-grid">
+            <article class="panel fact-panel">
+              <h3>Evaluate a claim</h3>
+              <label for="claimInput">What claim do you want to investigate?</label>
+              <textarea id="claimInput" maxlength="1000" rows="4" placeholder="Enter a claim or headline..."></textarea>
+              <button id="factSearch" class="primary-button full-button">Search fact-check sources ↗</button>
+              <p class="small-note">This opens a separate search. KINDSPACE does not automatically verify the claim.</p>
+            </article>
+
+            <article class="panel checklist-panel">
+              <h3>The SIFT-inspired checklist</h3>
+              <div class="check-item">
+                <span>01</span>
+                <div><strong>Stop</strong><p>Pause before reacting or sharing.</p></div>
+              </div>
+              <div class="check-item">
+                <span>02</span>
+                <div><strong>Investigate the source</strong><p>Who published it? Are they credible?</p></div>
+              </div>
+              <div class="check-item">
+                <span>03</span>
+                <div><strong>Find better coverage</strong><p>Look for independent reporting.</p></div>
+              </div>
+              <div class="check-item">
+                <span>04</span>
+                <div><strong>Trace the original</strong><p>Check the original image, quote or data.</p></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="notice-card">
+            ⚠️ A confident headline, viral post or AI prediction does not make a claim true. Verify evidence using reliable, independent sources.
+          </div>
+          <div class="notice-card">
+            If Google is blocked, copy the search URL and open it in a separate browser tab.
+          </div>
+        </section>
+
+        <!-- STORIES -->
+        <section class="page" id="page-stories">
+          <div class="page-heading">
+            <span class="eyebrow">LEARN THROUGH CHOICES</span>
+            <h1>Interactive Stories 📖</h1>
+            <p>Explore everyday digital dilemmas and choose how you would respond.</p>
+          </div>
+
+          <div class="story-grid">
+            <article class="story-card">
+              <div class="story-art story-purple">💬</div>
+              <div class="story-body">
+                <span class="story-tag">KINDNESS</span>
+                <h3>The Group Chat</h3>
+                <p>A class group chat starts making fun of someone's mistake.</p>
+                <button class="secondary-button story-open" data-story="group">Read story →</button>
+              </div>
+            </article>
+
+            <article class="story-card">
+              <div class="story-art story-blue">📰</div>
+              <div class="story-body">
+                <span class="story-tag">MEDIA LITERACY</span>
+                <h3>The Viral Headline</h3>
+                <p>A dramatic headline is spreading quickly through your feed.</p>
+                <button class="secondary-button story-open" data-story="viral">Read story →</button>
+              </div>
+            </article>
+
+            <article class="story-card">
+              <div class="story-art story-peach">📸</div>
+              <div class="story-body">
+                <span class="story-tag">PRIVACY</span>
+                <h3>The Shared Photo</h3>
+                <p>A friend wants to post a photo that includes other people.</p>
+                <button class="secondary-button story-open" data-story="photo">Read story →</button>
+              </div>
+            </article>
+
+            <article class="story-card">
+              <div class="story-art story-green">🤝</div>
+              <div class="story-body">
+                <span class="story-tag">EMPATHY</span>
+                <h3>The Online Argument</h3>
+                <p>A disagreement is becoming increasingly personal.</p>
+                <button class="secondary-button story-open" data-story="argument">Read story →</button>
+              </div>
+            </article>
+          </div>
+
+          <div id="storyReader" class="panel story-reader" hidden></div>
+        </section>
+
+        <!-- VIDEO HUB -->
+        <section class="page" id="page-videos">
+          <div class="page-heading">
+            <span class="eyebrow">WATCH · REFLECT · LEARN</span>
+            <h1>Digital Wellbeing Video Hub 🎬</h1>
+            <p>Explore digital citizenship learning videos and reflect on what you learn.</p>
+          </div>
+
+          <div class="video-layout">
+            <article class="panel video-panel">
+              <div class="video-frame">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/videoseries?list=PL4W3bC8eWAuWAqbwd4UKuK1wZ2ZxjWb-y"
+                  title="Digital citizenship educational video playlist"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen>
+                </iframe>
+              </div>
+
+              <h3>Digital Citizenship Learning Playlist</h3>
+              <p class="muted">A curated playlist covering online safety, digital footprints, kindness and responsible online behaviour.</p>
+
+              <div class="reflection-box">
+                <strong>💭 Student Reflection</strong>
+
+                <label for="videoReflection">
+                  What is one thing you learned from the videos?
+                </label>
+
+                <textarea
+                  id="videoReflection"
+                  rows="5"
+                  maxlength="1000"
+                  placeholder="Write your thoughts, what you learned, or how you would apply it..."
+                ></textarea>
+
+                <button
+                  id="reflectionAIButton"
+                  class="primary-button"
+                  type="button"
+                >
+                  💜 Get AI Suggestions
+                </button>
+
+                <p class="small-note">
+                  Your reflection is processed by your local KINDORA service.
+                  Avoid sharing names or private information.
+                </p>
+
+                <div
+                  id="reflectionAIResult"
+                  class="reflection-ai-result"
+                  aria-live="polite"
+                  hidden
+                ></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- KINDNESS CHALLENGES -->
+        <section class="page" id="page-challenges">
+          <div class="page-heading">
+            <span class="eyebrow">SMALL ACTS, BIG IMPACT</span>
+            <h1>Kindness Challenges 🌱</h1>
+            <p>Practise small actions that make online spaces kinder.</p>
+          </div>
+
+          <article class="panel challenge-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Your daily challenges</h3>
+                <p class="muted">Tick each action when you have completed it.</p>
+              </div>
+            </div>
+
+            <div class="challenge-list">
+              <label class="challenge-item">
+                <input type="checkbox" class="challenge-check">
+                <span>Write a thoughtful and encouraging comment.</span>
+              </label>
+              <label class="challenge-item">
+                <input type="checkbox" class="challenge-check">
+                <span>Think before sharing information online.</span>
+              </label>
+              <label class="challenge-item">
+                <input type="checkbox" class="challenge-check">
+                <span>Respect someone's privacy.</span>
+              </label>
+              <label class="challenge-item">
+                <input type="checkbox" class="challenge-check">
+                <span>Include someone who feels left out.</span>
+              </label>
+              <label class="challenge-item">
+                <input type="checkbox" class="challenge-check">
+                <span>Disagree politely and respectfully.</span>
+              </label>
+            </div>
+
+            <p id="challengeProgress" aria-live="polite">0 of 5 challenges completed</p>
+            <div class="progress-track" role="progressbar" aria-label="Kindness challenge progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div id="challengeBar" style="width: 0%; height: 100%;"></div>
+            </div>
+          </article>
+        </section>
+
+        
+<!-- WELLBEING RESOURCES -->
+<section class="page" id="page-wellbeing">
+  <div class="page-heading">
+    <span class="eyebrow">PAUSE · REFLECT · RESET</span>
+    <h1>Digital Wellbeing 🌼</h1>
+    <p>Build healthy, thoughtful habits for your time online.</p>
+  </div>
+
+  <article class="panel wellbeing-panel">
+    <h3>A little reminder for today</h3>
+    <p id="wellbeingTip" aria-live="polite">
+      Take regular breaks from screens and make time for offline activities.
+    </p>
+    <button id="newTipButton" class="primary-button" type="button">
+      Show another tip
+    </button>
+  </article>
+
+  <!-- EXTERNAL RESOURCES -->
+  <div class="resource-grid">
+
+    <a class="resource-card"
+       href="https://www.unicef.org/india/stay-safe-online"
+       target="_blank" rel="noopener noreferrer">
+      <h3>💜 Stay Safe Online</h3>
+      <p>Learn about online kindness and privacy.</p>
+      <span>Explore Resource ↗</span>
+    </a>
+
+    <a class="resource-card"
+       href="https://www.unicef.org/digitaleducation/online-safety-and-data-protection"
+       target="_blank" rel="noopener noreferrer">
+      <h3>🔒 Online Safety</h3>
+      <p>Explore digital safety and data protection.</p>
+      <span>Explore Resource ↗</span>
+    </a>
+
+    <a class="resource-card"
+       href="https://staysafeonline.in/"
+       target="_blank" rel="noopener noreferrer">
+      <h3>📚 ISEA national cybersecurity awareness programme</h3>
+      <p>Explore educational cyber safety materials.</p>
+      <span>Explore Resource ↗</span>
+    </a>
+
+    <a class="resource-card"
+       href="https://beinternetawesome.withgoogle.com/en_in?utm_source=chatgpt.com"
+       target="_blank" rel="noopener noreferrer">
+      <h3>🌐 Be Internet Awesome</h3>
+      <p>Discover digital citizenship activities.</p>
+      <span>Explore Resource ↗</span>
+    </a>
+
+  </div>
+</section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
