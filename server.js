@@ -1,4 +1,3 @@
-
 require('dotenv').config();
 
 const express = require('express');
@@ -7,29 +6,28 @@ const { KINDORA_SYSTEM_PROMPT } = require('./kindoraPrompt');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const OLLAMA_URL = 'http://localhost:11434/api/chat';
-const MODEL = 'qwen3:1.7b';
+const MODEL = '@cf/zai-org/glm-4.7-flash';
 
 app.use(express.json({ limit: '20kb' }));
-
-// Serve KINDSPACE frontend files
 app.use(express.static(__dirname));
 
 app.get('/', (req, res) => {
     res.sendFile(__dirname + '/index.html');
 });
 
-// Backend status
 app.get('/api/status', (req, res) => {
     res.json({
         status: 'running',
         application: 'KINDSPACE AI',
-        aiProvider: 'Ollama',
-        model: MODEL
+        aiProvider: 'Cloudflare Workers AI',
+        model: MODEL,
+        configured: Boolean(
+            process.env.CLOUDFLARE_ACCOUNT_ID &&
+            process.env.CLOUDFLARE_API_TOKEN
+        )
     });
 });
 
-// KINDORA local generative AI endpoint
 app.post('/api/chat', async (req, res) => {
     try {
         const message = req.body?.message;
@@ -46,40 +44,50 @@ app.post('/api/chat', async (req, res) => {
             });
         }
 
-        const response = await fetch(OLLAMA_URL, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            signal: AbortSignal.timeout(180000),
-            body: JSON.stringify({
-                model: MODEL,
-                think: false,
-                messages: [
-                    {
-                        role: 'system',
-                        content: KINDORA_SYSTEM_PROMPT
-                    },
-                    {
-                        role: 'user',
-                        content: message.trim()
-                    }
-                ],
-                stream: false,
-                options: {
-                    temperature: 0.7,
-                    num_predict: 300
-                }
-            })
-        });
+        const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+        const apiToken = process.env.CLOUDFLARE_API_TOKEN;
 
-        if (!response.ok) {
-            const errorDetails = await response.text();
+        if (!accountId || !apiToken) {
+            console.error('Cloudflare credentials are not configured.');
+            return res.status(503).json({
+                error: 'KINDORA is temporarily unavailable. Please try again later.'
+            });
+        }
 
+        const response = await fetch(
+            `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${MODEL}`,
+            {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${apiToken}`,
+                    'Content-Type': 'application/json'
+                },
+                signal: AbortSignal.timeout(120000),
+                body: JSON.stringify({
+                    messages: [
+                        {
+                            role: 'system',
+                            content: KINDORA_SYSTEM_PROMPT
+                        },
+                        {
+                            role: 'user',
+                            content: message.trim()
+                        }
+                    ],
+                    stream: false,
+                    max_tokens: 400,
+                    temperature: 0.6
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
             console.error(
-                'Ollama error:',
+                'Cloudflare API error:',
                 response.status,
-                errorDetails
+                result.errors || 'Unknown error'
             );
 
             return res.status(502).json({
@@ -87,16 +95,16 @@ app.post('/api/chat', async (req, res) => {
             });
         }
 
-        const result = await response.json();
-        const reply = result.message?.content;
+        const reply = result.result?.response;
 
         if (typeof reply !== 'string' || !reply.trim()) {
-            throw new Error('Empty AI response.');
+            console.error('Cloudflare returned an empty response.');
+            return res.status(502).json({
+                error: 'KINDORA received an empty response. Please try again.'
+            });
         }
 
-        return res.json({
-            reply: reply.trim()
-        });
+        return res.json({ reply: reply.trim() });
 
     } catch (error) {
         console.error('KINDORA API error:', error.message);
@@ -107,11 +115,7 @@ app.post('/api/chat', async (req, res) => {
     }
 });
 
-// Start server
-app.listen(PORT, "0.0.0.0", () => {
-    console.log(`KINDSPACE AI running at http://localhost:${PORT}`);
-    console.log(`KINDORA using local model: ${MODEL}`);
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`KINDSPACE AI running on port ${PORT}`);
+    console.log(`KINDORA model: ${MODEL}`);
 });
-
-
- 
