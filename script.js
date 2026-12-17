@@ -64,9 +64,19 @@ function addMessage(parent, className, text, avatar) {
 function updateStats() {
   $("#analysisCount").textContent = analysisCount;
   $("#chatCount").textContent = chatCount;
+
+  const completedChallenges =
+    document.querySelectorAll(".challenge-check:checked").length;
+
+  const sidebarChallengeCount =
+    document.getElementById("challengeCount");
+
+  if (sidebarChallengeCount) {
+    sidebarChallengeCount.textContent = completedChallenges;
+  }
+
   updateChart();
 }
-
 // --------------------------------------------------
 // NAVIGATION
 // --------------------------------------------------
