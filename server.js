@@ -2,10 +2,23 @@
 require('dotenv').config();
 
 const express = require('express');
+const path = require('path');
 const { KINDORA_SYSTEM_PROMPT } = require('./kindoraPrompt');
-
 const app = express();
 const PORT = process.env.PORT || 3000;
+// ----------------------------------------
+// SEO FILES
+// ----------------------------------------
+
+app.get('/sitemap.xml', (req, res) => {
+    res.type('application/xml');
+    res.sendFile(path.join(__dirname, 'sitemap.xml'));
+});
+
+app.get('/robots.txt', (req, res) => {
+    res.type('text/plain');
+    res.sendFile(path.join(__dirname, 'robots.txt'));
+});
 
 const MODEL = '@cf/zai-org/glm-4.7-flash';
 const MAX_MESSAGE_LENGTH = 2000;
