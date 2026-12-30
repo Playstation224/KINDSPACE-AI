@@ -44,4 +44,3 @@ Explore the platform:
 
 ---
 
-*Created as a student-led technology project promoting digital wellbeing and responsible digital citizenship.*
